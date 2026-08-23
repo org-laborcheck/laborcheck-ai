@@ -1476,7 +1476,7 @@ def publish():
         log("WARNING: 품질 자가 체크 항목 중 일부분 미달. 그대로 발행 진행 (사전 정의 템플릿).")
 
     try:
-        clean_excerpt = f"1. {raw_title}\n2. 근로기준법 및 관련 법령 조문 기반 정밀 해설 가이드"
+        clean_excerpt = f"{topic['fact']} 노무체크AI에서 무료 AI 진단도 받아보세요."
         post = WordPressPost()
         post.title = final_title
         post.content = html_content
