@@ -1,13 +1,9 @@
-name: 노무체크 AI 자동 블로그 발행 (하루 3회 무인 스케줄러)
+name: 노무체크 AI 자동 블로그 발행 (하루 1회 무인 스케줄러)
 
 on:
   schedule:
     # KST 기준 매일 07:00 (UTC 22:00 전날)
     - cron: '0 22 * * *'
-    # KST 기준 매일 12:30 (UTC 03:30)
-    - cron: '30 3 * * *'
-    # KST 기준 매일 18:00 (UTC 09:00)
-    - cron: '0 9 * * *'
   workflow_dispatch: # GitHub UI에서 언제든지 'Run workflow' 버튼 클릭하여 수동 실행 가능
 
 jobs:
