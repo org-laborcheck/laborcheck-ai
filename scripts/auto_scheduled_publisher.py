@@ -1303,7 +1303,7 @@ def research_labor_law_facts(recent_sample, category_counts, slot="morning"):
         raise ValueError("실시간 트렌드 리서치 단계에서 빈 응답을 받았습니다.")
     return research_text
 
-def generate_ai_article(existing_titles, category_counts, slot="morning"):
+def generate_ai_article(existing_titles, category_counts, slot="morning", custom_topic=None):
     """Gemini API로 하이브리드 전략(오전: 실시간 1위 실검 핫이슈, 점심/저녁: 12대 카테고리 롱테일) 글감과 본문 소재를 생성."""
     from google import genai as google_genai
 
@@ -1349,6 +1349,8 @@ def generate_ai_article(existing_titles, category_counts, slot="morning"):
         "위 리서치 결과만 사실 근거로 사용해서 위 JSON 형식대로 글을 작성해주세요. "
         "리서치 결과에 없는 조문번호나 판례는 언급하지 마세요."
     )
+    if custom_topic:
+        user_prompt += f"\n\n[사용자 지정 주제 요청]\n{custom_topic}\n위 요청 주제와 최대한 관련된 내용으로 작성해주세요."
 
     response = client.models.generate_content(
         model="gemini-2.5-flash",
@@ -1444,9 +1446,12 @@ def publish():
     # 1순위: Gemini API로 매번 새 글감을 직접 생성. 실패하면 사전 정의 주제 DB로 대체.
     topic = None
     ai_generated = False
+    custom_topic = (os.environ.get("CUSTOM_TOPIC") or "").strip() or None
+    if custom_topic:
+        log(f"NOTICE: 폰/수동 지정 주제 요청 감지 -> {custom_topic}")
     if os.environ.get("GEMINI_API_KEY"):
         try:
-            topic = generate_ai_article(existing_titles, category_counts, slot=slot)
+            topic = generate_ai_article(existing_titles, category_counts, slot=slot, custom_topic=custom_topic)
             topic["slot"] = slot
             ai_generated = True
             log(f"SUCCESS: Gemini API로 신규 글감 생성 완료 -> {topic['base_title']}")
