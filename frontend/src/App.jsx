@@ -28,6 +28,7 @@ import ContactForm from './pages/ContactForm.jsx';
 import EducationCenter from './pages/EducationCenter.jsx';
 import AdminInquiries from './pages/AdminInquiries.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
+import About from './pages/About.jsx';
 import UnifiedToolsHub from './pages/UnifiedToolsHub.jsx';
 import usePageTracking from './utils/usePageTracking.js';
 
@@ -122,6 +123,7 @@ function App() {
         <Route path="/contact" element={<ContactForm />} />
         <Route path="/admin/inquiries" element={<AdminInquiries />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/about" element={<About />} />
 
         <Route path="*" element={<Home />} />
       </Routes>
