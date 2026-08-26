@@ -68,6 +68,13 @@ function PrivacyPolicy() {
           </p>
         </div>
 
+        <div>
+          <h3 style={{ color: '#f8fafc', fontSize: '1rem', marginBottom: '0.5rem' }}>7. 쿠키 및 광고</h3>
+          <p style={{ margin: 0 }}>
+            Google을 포함한 제3자 공급업체가 쿠키를 사용하여 이용자의 과거 사이트 방문 기록을 기반으로 광고를 게재할 수 있습니다. 광고 개인화를 원치 않으시면 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style={{ color: '#38bdf8' }}>Google 광고 설정</a>에서 조정하실 수 있습니다.
+          </p>
+        </div>
+
         <p style={{ margin: 0, color: '#64748b', fontSize: '0.8rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
           본 방침은 2026년 8월 2일부터 강화 적용됩니다.
         </p>

@@ -64,6 +64,7 @@ function Footer() {
             <Link to="/education">2026 법정의무교육</Link>
             <Link to="/contact">1:1 노무상담 및 문의</Link>
             <Link to="/privacy">개인정보처리방침</Link>
+            <Link to="/about">서비스 소개</Link>
           </div>
         </div>
       </div>
