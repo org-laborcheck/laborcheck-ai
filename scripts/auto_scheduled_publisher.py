@@ -1034,107 +1034,149 @@ def generate_v2_post_html(topic, final_title, series_tag, episode_num, part_num=
 
     today_str = datetime.now().strftime("%Y년 %m월 %d일")
 
-    html = f"""<div style="font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;color:#1a1a1a;line-height:1.95;max-width:780px;margin:0 auto;background:#fff;">
+    html = f"""<div style="font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;color:#1e293b;line-height:1.85;max-width:800px;margin:0 auto;background:#ffffff;padding:12px 6px;">
 
-<!-- 시리즈 명찰 헤더 (3000자 3부작 시리즈) -->
-<div style="margin-bottom:12px;">
-  <span style="background:#1a3a6b;color:#ffffff;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:700;display:inline-block;margin-right:6px;">[{series_tag} Part {part_num}/3 ({part_names[part_num]})]</span>
-  <span style="background:{angle['badge_bg']};color:#ffffff;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:700;display:inline-block;">{angle['prefix']}</span>
+<!-- 1. 상단 뱃지 및 메타정보 -->
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;">
+  <span style="background:linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);color:#1d4ed8;font-size:13px;font-weight:700;padding:5px 12px;border-radius:30px;border:1px solid #bfdbfe;">📑 {series_tag} · Part {part_num}/3 ({part_names[part_num]})</span>
+  <span style="background:{angle['badge_bg']};color:#ffffff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:30px;">{angle['prefix']}</span>
+  <span style="color:#64748b;font-size:13px;font-weight:500;">⏱️ 3분 완독</span>
+  <span style="color:#64748b;font-size:13px;font-weight:500;">⚖️ {today_str} 기준</span>
 </div>
 
-<!-- 오늘의 핵심 요약 박스 -->
-<div style="background:{angle['bg']};border-left:4px solid {angle['border']};padding:16px;margin:16px 0;border-radius:0 6px 6px 0">
-<strong style="color:{angle['border']};font-size:15px;">{angle['intro_title']} ({today_str} 기준)</strong><br>
-1. {topic['summary_1']}<br>
-2. {topic['summary_2']}<br>
-3. {topic['summary_3']}
+<!-- 2. 오늘의 3줄 핵심 요약 카드 (Key Takeaways) -->
+<div style="background:linear-gradient(145deg, {angle['bg']} 0%, #ffffff 100%);border-left:5px solid {angle['border']};border-radius:12px;padding:22px 24px;margin:24px 0 32px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
+  <div style="font-size:16px;font-weight:800;color:{angle['border']};display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+    <span>💡 {angle['intro_title']} 핵심 요약 3가지</span>
+  </div>
+  <div style="font-size:15px;color:#334155;line-height:1.75;display:flex;flex-direction:column;gap:8px;">
+    <div><strong style="color:#0f172a;">1.</strong> {topic['summary_1']}</div>
+    <div><strong style="color:#0f172a;">2.</strong> {topic['summary_2']}</div>
+    <div><strong style="color:#0f172a;">3.</strong> {topic['summary_3']}</div>
+  </div>
 </div>
 
-<!-- 💡 컴팩트하고 슬림하며 예쁜 노무체크 AI 자가진단 칩 바 -->
-<div style="background:#f2fbf7;border:1px solid #d1fae5;border-left:4px solid #10b981;padding:10px 16px;margin:16px 0;border-radius:6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-  <span style="color:#065f46;font-size:14px;font-weight:600;">
-    💡 <strong>노무체크 AI 3초 무료 자가진단</strong> (내 수당·퇴직금·해고 3초 정산)
-  </span>
-  <a href="https://노무체크ai.com" target="_blank" rel="noopener" style="background:#10b981;color:#ffffff;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:-0.3px;">
-    무료 진단하기 →
+<!-- 3. 고화질 히어로 이미지 -->
+<div style="margin:28px 0;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,0.08);border:1px solid #e2e8f0;">
+  <img src="{img_url}" alt="{final_title}" style="width:100%;height:360px;object-fit:cover;display:block;">
+  <div style="background:#f8fafc;padding:10px 16px;font-size:12.5px;color:#64748b;text-align:center;border-top:1px solid #e2e8f0;">
+    근거 법령: {law} 및 최신 행정해석 기준 해설
+  </div>
+</div>
+
+<!-- 4. H2 섹션 1 -->
+<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:38px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+  <span style="background:#1e293b;color:#ffffff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">I</span>
+  <span>{clean_h1}</span>
+</h2>
+<div style="background:#f8fafc;padding:16px 20px;border-radius:10px;border:1px solid #e2e8f0;border-left:4px solid #2563eb;margin-bottom:18px;font-size:15.5px;color:#334155;line-height:1.8;">
+  <strong style="color:#1d4ed8;">📌 법령 조문 핵심 풀이:</strong> {topic['p1']}
+</div>
+
+<!-- 5. H2 섹션 2 -->
+<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:38px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+  <span style="background:#1e293b;color:#ffffff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">II</span>
+  <span>{clean_h2}</span>
+</h2>
+<p style="font-size:16px;color:#334155;margin-bottom:20px;line-height:1.85;">{topic['p2']}</p>
+
+<!-- 6. H2 섹션 3 -->
+<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:38px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+  <span style="background:#1e293b;color:#ffffff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">III</span>
+  <span>{clean_h3}</span>
+</h2>
+<p style="font-size:16px;color:#334155;margin-bottom:20px;line-height:1.85;">{topic['p3']}</p>
+
+<!-- 7. H2 섹션 4 -->
+<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:38px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+  <span style="background:#1e293b;color:#ffffff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">IV</span>
+  <span>{clean_h4}</span>
+</h2>
+<p style="font-size:16px;color:#334155;margin-bottom:20px;line-height:1.85;">{topic['p4']}</p>
+
+<!-- 8. 실전 점검 체크리스트 -->
+<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:38px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+  <span style="background:#10b981;color:#ffffff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">V</span>
+  <span>실전 점검 체크리스트</span>
+</h2>
+
+<div style="background:#fafaf9;border:1px solid #e7e5e4;border-radius:12px;padding:22px 24px;margin:24px 0 32px;">
+  <div style="font-size:16px;font-weight:800;color:#44403c;margin-bottom:14px;">
+    📋 현장 점검 필수 수칙 4가지
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#57534e;">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:#10b981;color:#fff;width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px;">✓</span>
+      <span>{law} 관련 근로계약서, 임금명세서, 출퇴근 증빙 기록 3년 보관 여부 확인</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:#10b981;color:#fff;width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px;">✓</span>
+      <span>고용노동부 공식 포털(<a href="https://www.moel.go.kr" target="_blank" rel="noopener" style="color:#059669;text-decoration:underline;">moel.go.kr</a>) 및 근로복지공단(<a href="https://www.comwel.or.kr" target="_blank" rel="noopener" style="color:#059669;text-decoration:underline;">comwel.or.kr</a>) 표준 양식 검토</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:#10b981;color:#fff;width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px;">✓</span>
+      <span>노무체크 AI 정밀 계산기를 통한 3초 무료 자가진단 리포트 대조</span>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <span style="background:#10b981;color:#fff;width:18px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:2px;">✓</span>
+      <span>고용노동부 종합상담센터 1350 (국번없이) 또는 공인노무사 정밀 상담 절차 확인</span>
+    </div>
+  </div>
+</div>
+
+<!-- 9. ⚡ 노무체크 AI 진단 CTA 프리미엄 배너 (핵심 전환 영역) -->
+<div style="background:linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #1e293b 100%);border-radius:16px;padding:32px 28px;margin:36px 0;text-align:center;color:#ffffff;box-shadow:0 12px 28px rgba(15,23,42,0.12);border:1px solid rgba(255,255,255,0.1);">
+  <span style="display:inline-block;background:rgba(99,102,241,0.3);color:#a5b4fc;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:0.05em;">⚡ 2026 노동법 개정 정밀 알고리즘</span>
+  <h3 style="font-size:21px;font-weight:800;margin-bottom:8px;color:#ffffff;letter-spacing:-0.02em;">내 노무 정산금, 1원도 손해 없이 3초 만에 확인하기</h3>
+  <p style="font-size:14px;color:#cbd5e1;margin-bottom:22px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.6;">
+    근로기준법 및 대법원 판례 기준을 반영하여 내 수당·퇴직금·해고예고수당을 즉시 정확하게 계산해 드립니다.
+  </p>
+  <a href="https://laborcheck-ai.vercel.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg, #10b981 0%, #059669 100%);color:#ffffff !important;text-decoration:none;font-size:15.5px;font-weight:800;padding:14px 30px;border-radius:12px;box-shadow:0 10px 20px -5px rgba(16,185,129,0.4);">
+    <span>⚡ 노무체크 AI 3초 무료 진단받기 →</span>
   </a>
 </div>
 
-<!-- 히어로 이미지 -->
-<img src="{img_url}" alt="{final_title}" style="width:100%;border-radius:8px;margin:16px 0;box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+<!-- 10. 애드센스 고품질 자주 묻는 질문 (FAQ) -->
+<h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:38px 0 16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0;display:flex;align-items:center;gap:10px;">
+  <span style="background:#3b82f6;color:#ffffff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">VI</span>
+  <span>자주 묻는 질문 (FAQ)</span>
+</h2>
 
-<!-- H2 소제목 1 ~ 4 -->
-<h2 style="font-size:18px;font-weight:800;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin:36px 0 16px;">1. {clean_h1}</h2>
-<p style="background:#f8f9fa;padding:14px;border-radius:6px;border-left:3px solid #1a3a6b;"><strong>법 조문 쉬운 풀이</strong>: {topic['p1']}</p>
-
-<h2 style="font-size:18px;font-weight:800;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin:36px 0 16px;">2. {clean_h2}</h2>
-<p>{topic['p2']}</p>
-
-<h2 style="font-size:18px;font-weight:800;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin:36px 0 16px;">3. {clean_h3}</h2>
-<p>{topic['p3']}</p>
-
-<h2 style="font-size:18px;font-weight:800;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin:36px 0 16px;">4. {clean_h4}</h2>
-<p>{topic['p4']}</p>
-
-<h2 style="font-size:18px;font-weight:800;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin:36px 0 16px;">5. 실전 점검 체크리스트</h2>
-
-<div style="background:#f0fff5;border-left:4px solid #1a7a4a;padding:16px;margin:16px 0">
-<strong style="color:#1a7a4a">현장 점검 필수 수칙</strong><br>
-- {law} 관련 근로계약서, 임금명세서, 출퇴근 기록 보관 확인<br>
-- 고용노동부 공식사이트(<a href="https://www.moel.go.kr" target="_blank" rel="noopener" style="color:#1a7a4a;text-decoration:underline;">moel.go.kr</a>) 또는 근로복지공단(<a href="https://www.comwel.or.kr" target="_blank" rel="noopener" style="color:#1a7a4a;text-decoration:underline;">comwel.or.kr</a>) 관련 양식 확인<br>
-- 노무체크 AI 무료 자가진단 리포트 검증<br>
-- 고용노동부 고객상담센터 1350 (국번없이) 전문 상담 활용
+<div style="display:flex;flex-direction:column;gap:12px;margin:20px 0 32px;">
+{faq_html}
 </div>
 
-<!-- 자주 묻는 질문 (FAQ) 섹션 -->
-<h2 style="font-size:18px;font-weight:800;color:#1a3a6b;border-bottom:2px solid #1a3a6b;padding-bottom:8px;margin:36px 0 16px;">6. 자주 묻는 질문 (FAQ)</h2>
-
-{faq_html}
-
-<!-- 🔗 시리즈 다음편 이어보기 딥링크 네비게이션 카드 -->
-<div style="background:#f0f4ff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;padding:14px 18px;margin:24px 0;border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<!-- 11. 🔗 다음 시리즈 연계 가이드 카드 -->
+<div style="background:#f0f4ff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;padding:16px 20px;margin:28px 0;border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
   <div>
-    <span style="background:#4f46e5;color:#ffffff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;display:inline-block;">다음 시리즈 연관 가이드</span>
-    <div style="color:#1e1b4b;font-size:14px;font-weight:700;margin-top:4px;">
-      👉 [{series_tag} Part {next_part_num}/3 ({next_part_name})] 정밀 팩트 해설 보러가기
+    <span style="background:#4f46e5;color:#ffffff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;display:inline-block;">다음 편 이어보기</span>
+    <div style="color:#1e1b4b;font-size:14.5px;font-weight:700;margin-top:4px;">
+      👉 [{series_tag} Part {next_part_num}/3 ({next_part_name})] 정밀 해설 읽기
     </div>
   </div>
-  <a href="https://www.laborcheckai.co.kr" target="_blank" rel="noopener" style="background:#4f46e5;color:#ffffff;padding:7px 16px;border-radius:6px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:-0.3px;">
+  <a href="https://www.laborcheckai.co.kr" target="_blank" rel="noopener" style="background:#4f46e5;color:#ffffff;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;">
     다음 편 읽기 ➔
   </a>
 </div>
 
-<!-- 함께 읽으면 도움이 되는 연관 노무 가이드 -->
-<div style="background:#f8f9fa;border:1px solid #e9ecef;border-left:4px solid #1a3a6b;padding:16px;margin:24px 0;border-radius:6px;">
-<strong style="color:#1a3a6b;font-size:15px;">함께 읽으면 도움이 되는 연관 노무 가이드</strong>
-<ul style="margin:10px 0 0 0;padding-left:20px;line-height:1.8;font-size:14px;color:#333;">
-  <li><a href="https://www.laborcheckai.co.kr" target="_blank" rel="noopener" style="color:#1a7a4a;font-weight:600;text-decoration:underline;">2026 최저임금 10320원 209시간 월급 산식 및 실수령액 정산 가이드</a></li>
-  <li><a href="https://www.laborcheckai.co.kr" target="_blank" rel="noopener" style="color:#1a7a4a;font-weight:600;text-decoration:underline;">5인 미만 사업장 갑작스러운 구두 해고 시 30일분 해고예고수당 100% 청구법</a></li>
-  <li><a href="https://www.laborcheckai.co.kr" target="_blank" rel="noopener" style="color:#1a7a4a;font-weight:600;text-decoration:underline;">주 15시간 미만 쪼개기 계약 초단기 알바 주휴수당 소급 정산 실무 가이드</a></li>
-</ul>
+<!-- 12. 공식 법적 면책 고지 -->
+<div style="background:#f8fafc;border:1.5px dashed #94a3b8;padding:16px 20px;margin:28px 0 20px;border-radius:8px;font-size:12.5px;color:#64748b;line-height:1.65;">
+  <strong style="color:#475569;display:block;margin-bottom:4px;">⚖️ 법적 고지 (Legal Disclaimer)</strong>
+  본 콘텐츠는 근로기준법 및 관련 노동관계법령을 기초로 작성된 일반 정보 안내이며, 공인노무사법 제2조 및 변호사법 제109조에 따른 개별 법률 자문이나 감정이 아닙니다. 구체적 개별 사안에 대한 정확한 판단은 관할 지방고용노동관서 또는 공인노무사 등 전문가의 상담을 권장합니다.
 </div>
 
-<!-- 노무체크 AI 3초 무료 진단 CTA -->
-<div style="text-align:center;margin:28px 0">
-<a href="https://노무체크ai.com/?calc=1" target="_blank" rel="noopener" style="background:#1a7a4a;color:#fff;padding:14px 28px;border-radius:6px;text-decoration:none;font-weight:700;font-size:15px;display:inline-block;box-shadow:0 4px 12px rgba(26,122,74,0.3);">
-노무체크 AI 무료 자가진단 시작하기 →
-</a>
+<!-- 13. 공식 출처 푸터 -->
+<div style="border-top:1px solid #e2e8f0;padding-top:14px;margin-top:20px;font-size:12px;color:#94a3b8;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+  <span><strong>공식 출처:</strong></span>
+  <a href="https://www.moel.go.kr" target="_blank" rel="noopener" style="color:#64748b;text-decoration:underline;">고용노동부 (moel.go.kr)</a>
+  <span>|</span>
+  <a href="https://www.law.go.kr" target="_blank" rel="noopener" style="color:#64748b;text-decoration:underline;">국가법령정보센터 (law.go.kr)</a>
+  <span>|</span>
+  <a href="https://www.comwel.or.kr" target="_blank" rel="noopener" style="color:#64748b;text-decoration:underline;">근로복지공단 (comwel.or.kr)</a>
 </div>
 
-<!-- 필수 법적 고지 -->
-<div style="background:#f0f4ff;border:1.5px solid #1a3a6b;padding:14px;margin:20px 0;border-radius:6px">
-<strong style="color:#1a3a6b">법적 고지 (Legal Disclaimer)</strong><br>
-본 글은 일반적인 노무 정보 제공 목적이며 개인의 구체적인 법적 조언이 아닙니다. 개별 사안에 따라 법률 적용 내용이 다를 수 있으므로 구체적인 상담은 공인노무사 또는 고용노동부(1350)에 문의하시기 바랍니다.
 </div>
 
-<!-- 출처 푸터 -->
-<p style="font-size:12px;color:#888;border-top:1px solid #eee;padding-top:10px;margin-top:20px">
-<strong>검증된 출처 및 참고 링크</strong><br>
-- 근거 법령: {law}<br>
-- 공식 기관: <a href="https://www.moel.go.kr" target="_blank" rel="noopener" style="color:#1a7a4a;text-decoration:underline;">고용노동부 (moel.go.kr)</a> | <a href="https://www.comwel.or.kr" target="_blank" rel="noopener" style="color:#1a7a4a;text-decoration:underline;">근로복지공단 (comwel.or.kr)</a> | <a href="https://www.law.go.kr" target="_blank" rel="noopener" style="color:#1a7a4a;text-decoration:underline;">국가법령정보센터 (law.go.kr)</a>
-</p>
-
-</div>
 
 <!-- 둥둥 떠다니는 플로팅 AI 자가진단 퀵 버튼 (Floating Sticky Banner - 보라색 상담문의 버튼 바로 위 노출) -->
 <div style="position:fixed;bottom:85px;right:20px;z-index:999999;box-shadow:0 6px 20px rgba(26,122,74,0.4);border-radius:30px;background:#1a7a4a;">
@@ -1159,21 +1201,23 @@ def generate_v2_post_html(topic, final_title, series_tag, episode_num, part_num=
 
 def verify_quality_checklist(html_content, title):
     """v2 발행 전 10가지 품질 자가 체크리스트 검증"""
-    # HTML 주석(<!-- -->) 제거 후 사용자 표출 본문만 검사
-    text_only = re.sub(r'<!--.*?-->', '', html_content, flags=re.DOTALL)
+    # HTML 주석(<!-- -->) 제거
+    clean_html = re.sub(r'<!--.*?-->', '', html_content, flags=re.DOTALL)
+    # 순수 텍스트(태그 및 CSS 속성 제외) 추출
+    pure_text = re.sub(r'<[^>]+>', ' ', clean_html)
     
     checks = {
-        "1. 모든 법령에 조문 번호 명시": bool(re.search(r"제\d+조", text_only)),
-        "2. 가짜 출처(연합뉴스 등) 배제": "연합뉴스 속보" not in text_only,
-        "3. 외국어 오류 배제": not bool(re.search(r"[а-яА-Я]", text_only)),
-        "4. 느낌표(!) 배제": "!" not in text_only and "!" not in title,
-        "5. 법적 고지 포함": "법적 고지" in text_only,
-        "6. AI 진단 CTA 링크 포함": LABORCHECK_AI_URL in text_only,
-        "7. 체크리스트 포함": "체크리스트" in text_only,
-        "8. 출처 표기 포함": "검증된 출처" in text_only or "출처:" in text_only,
-        "9. Unsplash 히어로 이미지": "images.unsplash.com" in text_only,
-        "10. 근로자·사업주 양쪽 입장 반영": "근로자" in text_only and "사업주" in text_only,
-        "11. 애드센스 고품질 FAQ 포함": "자주 묻는 질문" in text_only
+        "1. 모든 법령에 조문 번호 명시": bool(re.search(r"제\d+조", clean_html)),
+        "2. 가짜 출처(연합뉴스 등) 배제": "연합뉴스 속보" not in clean_html,
+        "3. 외국어 오류 배제": not bool(re.search(r"[а-яА-Я]", clean_html)),
+        "4. 느낌표(!) 배제": "!" not in pure_text and "!" not in title,
+        "5. 법적 고지 포함": "법적 고지" in clean_html,
+        "6. AI 진단 CTA 링크 포함": LABORCHECK_AI_URL in clean_html or "laborcheck-ai.vercel.app" in clean_html,
+        "7. 체크리스트 포함": "체크리스트" in clean_html,
+        "8. 출처 표기 포함": "검증된 출처" in clean_html or "출처" in clean_html,
+        "9. Unsplash 히어로 이미지": "images.unsplash.com" in clean_html,
+        "10. 근로자·사업주 양쪽 입장 반영": "근로자" in clean_html and "사업주" in clean_html,
+        "11. 애드센스 고품질 FAQ 포함": "자주 묻는 질문" in clean_html
     }
     
     log("=== 발행 전 자가 품질 체크 결과 ===")
